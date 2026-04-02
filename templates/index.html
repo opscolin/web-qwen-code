@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Markdown parser -->
+    <script src="/static/markdown-it.min.js"></script>
+    <!-- Syntax highlighting - highlight.js -->
+    <link rel="stylesheet" href="/static/highlightjs/github-dark.min.css">
+    <script src="/static/highlightjs/core.min.js"></script>
+    <script src="/static/highlightjs/python.min.js"></script>
+    <script src="/static/highlightjs/javascript.min.js"></script>
+    <script src="/static/highlightjs/sql.min.js"></script>
+    <script src="/static/highlightjs/bash.min.js"></script>
+    <script src="/static/highlightjs/json.min.js"></script>
+    <script>
+        // Register languages with hljs
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.hljs) {
+                // Languages are auto-registered when loaded via script tags
+                console.log('Highlight.js loaded successfully');
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>💬 Qwen Chat</h1>
+                <button id="newChatBtn" class="btn-new-chat" title="New Chat">
+                    <span>+</span> New Chat
+                </button>
+            </div>
+            <div class="sessions-list" id="sessionsList">
+                <!-- Sessions will be loaded here -->
+            </div>
+            <div class="sidebar-footer">
+                <div class="bot-status">
+                    <span class="status-dot status-web"></span>
+                    <span>Web Chat</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div class="header-left">
+                    <h2 id="chatTitle">Select a chat</h2>
+                    <span id="modeBadge" class="mode-badge">CLI</span>
+                </div>
+                <button id="deleteSessionBtn" class="btn-delete" title="Delete Chat" style="display: none;">🗑️</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>Welcome to Qwen Chat! 👋</h3>
+                    <p>Create a new chat or select an existing one to start conversation.</p>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chatForm" class="chat-form">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        disabled
+                    ></textarea>
+                    <button type="submit" id="sendBtn" disabled>
+                        <span>Send</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Title Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>Rename Chat</h3>
+            <input type="text" id="editTitleInput" placeholder="Enter new title">
+            <div class="modal-actions">
+                <button id="cancelEditBtn" class="btn-cancel">Cancel</button>
+                <button id="saveEditBtn" class="btn-save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
